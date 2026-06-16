@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Expo
+.expo/
+dist/
+web-build/
+
+# iOS / Android (managed by EAS Build)
+ios/
+android/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+*.pyc
+
+# Claude Code session state
+.claude/
+
+# Misc
+.DS_Store
+*.log
+npm-debug.log*
