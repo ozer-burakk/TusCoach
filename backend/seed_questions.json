@@ -270,7 +270,7 @@
     "test": "temel",
     "subject": "patoloji",
     "subtopic": "patoloji.tumorler",
-    "stem": "[PLACEHOLDER"] Malign tümörleri benign tümörlerden ayırt eden en güvenilir histolojik kriter aşağıdakilerden hangisidir?",
+    "stem": "[PLACEHOLDER] Malign tümörleri benign tümörlerden ayırt eden en güvenilir histolojik kriter aşağıdakilerden hangisidir?",
     "options": [
       {"key": "A", "text": "Mitoz sayısı"},
       {"key": "B", "text": "Nekroz varlığı"},

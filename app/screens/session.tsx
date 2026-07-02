@@ -9,13 +9,16 @@ import {
 } from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../lib/types";
-import { getQuestion, recordAttempt, Question, AttemptResult } from "../lib/api";
+import {
+  getQuestion,
+  recordAttempt,
+  Question,
+  AttemptResult,
+  PLACEHOLDER_USER_ID,
+} from "../lib/api";
 import { COLORS } from "../lib/theme";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Session">;
-
-// Placeholder user id until real auth is wired
-const PLACEHOLDER_USER_ID = "00000000-0000-0000-0000-000000000001";
 
 type Phase = "loading" | "answering" | "revealed" | "done" | "error";
 
@@ -160,9 +163,9 @@ export default function SessionScreen({ route, navigation }: Props) {
         const isCorrect = result?.correct_key === opt.key;
         const isWrong = isSelected && !result?.is_correct;
 
-        let borderColor = COLORS.border;
-        let bgColor = COLORS.white;
-        let textColor = COLORS.text;
+        let borderColor: string = COLORS.border;
+        let bgColor: string = COLORS.white;
+        let textColor: string = COLORS.text;
 
         if (isRevealed) {
           if (isCorrect) {

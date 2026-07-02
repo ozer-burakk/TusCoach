@@ -2,7 +2,6 @@
   "expo": {
     "name": "TusCoach",
     "slug": "tuscoach",
-    "plugins": ["react-native-reanimated"],
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",

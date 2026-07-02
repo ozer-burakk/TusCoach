@@ -9,7 +9,7 @@ import {
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../lib/types";
 import { getTodayQuestions } from "../lib/api";
-import { COLORS, BORDER_WIDTH } from "../lib/theme";
+import { COLORS } from "../lib/theme";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Today">;
 
@@ -88,6 +88,45 @@ export default function TodayScreen({ navigation }: Props) {
               Bugün için planlanmış soru yok.
             </Text>
           )}
+
+          {/* Mock exam entry */}
+          <View style={styles.mockSection}>
+            <Text style={styles.mockSectionLabel}>Deneme Sınavı</Text>
+            <View style={styles.mockButtons}>
+              <TouchableOpacity
+                style={styles.mockBtn}
+                onPress={() => navigation.navigate("MockExam", { test: "temel" })}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.mockBtnLabel}>Temel</Text>
+                <Text style={styles.mockBtnSub}>100 soru · 135 dk</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.mockBtn}
+                onPress={() => navigation.navigate("MockExam", { test: "klinik" })}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.mockBtnLabel}>Klinik</Text>
+                <Text style={styles.mockBtnSub}>100 soru · 135 dk</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          <View style={styles.links}>
+            <TouchableOpacity
+              style={styles.link}
+              onPress={() => navigation.navigate("Progress")}
+            >
+              <Text style={styles.linkText}>İlerlemeni gör</Text>
+            </TouchableOpacity>
+            <Text style={styles.linkDot}>·</Text>
+            <TouchableOpacity
+              style={styles.link}
+              onPress={() => navigation.navigate("Plan")}
+            >
+              <Text style={styles.linkText}>Planım</Text>
+            </TouchableOpacity>
+          </View>
         </View>
       )}
     </View>
@@ -172,5 +211,56 @@ const styles = StyleSheet.create({
     color: COLORS.textMuted,
     textAlign: "center",
     marginTop: 20,
+  },
+  mockSection: {
+    marginTop: 36,
+  },
+  mockSectionLabel: {
+    fontSize: 11,
+    fontWeight: "600",
+    color: COLORS.textMuted,
+    letterSpacing: 1,
+    marginBottom: 10,
+    textTransform: "uppercase",
+  },
+  mockButtons: {
+    flexDirection: "row",
+    gap: 12,
+  },
+  mockBtn: {
+    flex: 1,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: COLORS.border,
+    borderRadius: 10,
+    paddingVertical: 14,
+    alignItems: "center",
+    backgroundColor: COLORS.white,
+  },
+  mockBtnLabel: {
+    fontSize: 15,
+    fontWeight: "600",
+    color: COLORS.text,
+  },
+  mockBtnSub: {
+    fontSize: 11,
+    color: COLORS.textMuted,
+    marginTop: 3,
+  },
+  links: {
+    flexDirection: "row",
+    alignSelf: "center",
+    alignItems: "center",
+    marginTop: 24,
+    gap: 8,
+  },
+  link: {},
+  linkText: {
+    fontSize: 14,
+    color: COLORS.textMuted,
+    fontWeight: "500",
+  },
+  linkDot: {
+    fontSize: 14,
+    color: COLORS.border,
   },
 });
